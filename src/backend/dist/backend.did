@@ -1,0 +1,215 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfilePublic = 
+ record {
+   avatarBlob: opt ExternalBlob;
+   bio: text;
+   createdAt: Timestamp;
+   displayName: text;
+   lastSeen: Timestamp;
+   membershipTier: MembershipTier;
+   "principal": UserId;
+ };
+type UserId = principal;
+type UpdateProjectArgs = 
+ record {
+   description: text;
+   downloadBlob: opt ExternalBlob;
+   id: ProjectId;
+   isFeatured: bool;
+   previewImageBlob: opt ExternalBlob;
+   tags: vec text;
+   tier: MembershipTier;
+   title: text;
+ };
+type UpdatePostArgs = 
+ record {
+   content: text;
+   coverImageBlob: opt ExternalBlob;
+   excerpt: text;
+   id: PostId;
+   isDraft: bool;
+   title: text;
+ };
+type Timestamp = int;
+type SubmitContactArgs = 
+ record {
+   email: text;
+   message: text;
+   name: text;
+ };
+type SendMessageArgs = 
+ record {
+   content: text;
+   imageBlob: opt ExternalBlob;
+   roomTier: RoomTier;
+ };
+type SaveProfileArgs = 
+ record {
+   avatarBlob: opt ExternalBlob;
+   bio: text;
+   displayName: text;
+ };
+type RoomTier = 
+ variant {
+   Elite;
+   Free;
+   Premium;
+ };
+type Reaction = 
+ record {
+   count: nat;
+   emoji: text;
+   reactedBy: vec principal;
+ };
+type ProjectId = nat;
+type Project = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   downloadBlob: opt ExternalBlob;
+   id: ProjectId;
+   isFeatured: bool;
+   previewImageBlob: opt ExternalBlob;
+   tags: vec text;
+   tier: MembershipTier;
+   title: text;
+ };
+type PostId = nat;
+type MessageId = nat;
+type MembershipTier = 
+ variant {
+   Elite;
+   Free;
+   Premium;
+ };
+type GetMessagesArgs = 
+ record {
+   beforeId: opt MessageId;
+   pageSize: nat;
+   roomTier: RoomTier;
+ };
+type ExternalBlob = blob;
+type CreateProjectArgs = 
+ record {
+   description: text;
+   downloadBlob: opt ExternalBlob;
+   isFeatured: bool;
+   previewImageBlob: opt ExternalBlob;
+   tags: vec text;
+   tier: MembershipTier;
+   title: text;
+ };
+type CreatePostArgs = 
+ record {
+   content: text;
+   coverImageBlob: opt ExternalBlob;
+   excerpt: text;
+   isDraft: bool;
+   title: text;
+ };
+type ContactSubmission = 
+ record {
+   email: text;
+   id: ContactId;
+   message: text;
+   name: text;
+   timestamp: Timestamp;
+ };
+type ContactId = nat;
+type ChatMessagePublic = 
+ record {
+   content: text;
+   id: MessageId;
+   imageBlob: opt ExternalBlob;
+   isPinned: bool;
+   reactions: vec Reaction;
+   roomTier: RoomTier;
+   sender: principal;
+   senderAvatarBlob: opt ExternalBlob;
+   senderName: text;
+   timestamp: Timestamp;
+ };
+type BlogPost = 
+ record {
+   content: text;
+   coverImageBlob: opt ExternalBlob;
+   excerpt: text;
+   id: PostId;
+   isDraft: bool;
+   publishedAt: Timestamp;
+   title: text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addReaction: (messageId: MessageId, emoji: text) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  checkTierAccess: (required: MembershipTier) -> (bool) query;
+  claimOwnership: () -> ();
+  createPost: (args: CreatePostArgs) -> (BlogPost);
+  createProject: (args: CreateProjectArgs) -> (Project);
+  deleteChatMessage: (messageId: MessageId) -> ();
+  deletePost: (id: PostId) -> ();
+  deleteProject: (id: ProjectId) -> ();
+  getCallerUserProfile: () -> (opt UserProfilePublic) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getFeaturedProjects: () -> (vec Project) query;
+  getMembershipFees: () ->
+   (record {
+      elite: nat;
+      free: nat;
+      premium: nat;
+    }) query;
+  getMessages: (args: GetMessagesArgs) -> (vec ChatMessagePublic) query;
+  getMyMembershipTier: () -> (MembershipTier) query;
+  getOwnerPrincipal: () -> (principal) query;
+  getPost: (id: PostId) -> (opt BlogPost) query;
+  getProject: (id: ProjectId) -> (opt Project) query;
+  getUserProfile: (userId: principal) -> (opt UserProfilePublic) query;
+  isAdminCaller: () -> (bool) query;
+  isCallerAdmin: () -> (bool) query;
+  isCallerOwner: () -> (bool) query;
+  listAllUsers: () -> (vec UserProfilePublic) query;
+  listContactSubmissions: () -> (vec ContactSubmission) query;
+  listProjects: () -> (vec Project) query;
+  listPublishedPosts: () -> (vec BlogPost) query;
+  muteUser: (userId: principal) -> ();
+  pinMessage: (messageId: MessageId, pin: bool) -> ();
+  removeReaction: (messageId: MessageId, emoji: text) -> ();
+  saveCallerUserProfile: (args: SaveProfileArgs) -> ();
+  sendMessage: (args: SendMessageArgs) -> (ChatMessagePublic);
+  setMembershipFees: (freeFee: nat, premiumFee: nat, eliteFee: nat) -> ();
+  setMembershipTier: (userId: principal, tier: MembershipTier) -> ();
+  setOwnerPrincipal: (newOwner: principal) -> ();
+  submitContact: (args: SubmitContactArgs) -> (ContactSubmission);
+  unmuteUser: (userId: principal) -> ();
+  updatePost: (args: UpdatePostArgs) -> (opt BlogPost);
+  updateProject: (args: UpdateProjectArgs) -> (opt Project);
+  upgradeMyMembership: (newTier: MembershipTier) -> ();
+}

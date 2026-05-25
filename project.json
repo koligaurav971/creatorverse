@@ -1,0 +1,29 @@
+{
+  "overview": "A futuristic premium personal brand website for creators and developers. Features a stunning dark glassmorphism UI with neon accents, tiered membership system (Free, Premium, Elite/VIP), real-time community chat rooms, project marketplace, YouTube showcase, Discord integration, blog, and admin dashboard.",
+  "features": [
+    "Dark glassmorphism UI with neon purple, blue, and cyan glow accents",
+    "Internet Identity authentication with user profiles and avatars",
+    "Three membership tiers: Free, Premium, and Elite/VIP with gated content",
+    "Tiered community chat rooms with emoji reactions, typing indicators, and pinned announcements",
+    "Project marketplace with search, filter, and tier-based access",
+    "YouTube showcase and Discord community sections",
+    "Blog/news section with admin content management",
+    "Admin dashboard for user, membership, chat, and project management",
+    "Floating particles background, cursor glow, and parallax scroll effects",
+    "Fully responsive mobile and desktop layout with smooth animations"
+  ],
+  "category": "productivity",
+  "tags": [
+    "personal-brand",
+    "creator",
+    "membership",
+    "community",
+    "chat",
+    "marketplace",
+    "glassmorphism",
+    "dark-ui",
+    "futuristic",
+    "admin-dashboard"
+  ],
+  "last_updated": "2026-05-17T06:55:55.001Z"
+}

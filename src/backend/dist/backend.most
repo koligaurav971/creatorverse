@@ -1,0 +1,134 @@
+// Version: 1.0.0
+type BlogPost__72627970 =
+  {
+    content : Text;
+    coverImageBlob : ?ExternalBlob__671167343;
+    excerpt : Text;
+    id : PostId__438876449;
+    isDraft : Bool;
+    publishedAt : Timestamp__301639476;
+    title : Text
+  };
+type ChatMessage__559859432 =
+  {
+    content : Text;
+    id : MessageId__810287564;
+    imageBlob : ?ExternalBlob__671167343;
+    var isPinned : Bool;
+    var reactions : [Reaction__248509560];
+    roomTier : RoomTier__561264860;
+    sender : Principal;
+    senderAvatarBlob : ?ExternalBlob__671167343;
+    senderName : Text;
+    timestamp : Timestamp__301639476
+  };
+type ContactId__246256953 = Nat;
+type ContactSubmission__93684224 =
+  {
+    email : Text;
+    id : ContactId__246256953;
+    message : Text;
+    name : Text;
+    timestamp : Timestamp__301639476
+  };
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__671167343 = Blob;
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MembershipTier__1008984711 = {#Elite; #Free; #Premium};
+type MembershipTier__554510488 = MembershipTier__1008984711;
+type MessageId__810287564 = Nat;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type PostId__438876449 = Nat;
+type Principal__224692764 = Principal;
+type Principal__390546707 = Principal__224692764;
+type ProjectId__661817938 = Nat;
+type Project__614212307 =
+  {
+    createdAt : Timestamp__301639476;
+    description : Text;
+    downloadBlob : ?ExternalBlob__671167343;
+    id : ProjectId__661817938;
+    isFeatured : Bool;
+    previewImageBlob : ?ExternalBlob__671167343;
+    tags : [Text];
+    tier : MembershipTier__554510488;
+    title : Text
+  };
+type Reaction__248509560 =
+  {count : Nat; emoji : Text; reactedBy : [Principal]};
+type RoomTier__561264860 = MembershipTier__1008984711;
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__301639476 = Time__900049286;
+type UserId__158757552 = Principal;
+type UserProfile__129828592 =
+  {
+    var avatarBlob : ?ExternalBlob__671167343;
+    var bio : Text;
+    createdAt : Timestamp__301639476;
+    var displayName : Text;
+    var lastSeen : Timestamp__301639476;
+    var membershipTier : MembershipTier__1008984711;
+    principal : UserId__158757552
+  };
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable blogPosts :
+    {
+      var root : Node__46230540<PostId__438876449, BlogPost__72627970>;
+      var size : Nat__490723111
+    };
+  stable blogState : {var nextPostId : Nat};
+  stable chatMessages :
+    {
+      var root : Node__46230540<MessageId__810287564, ChatMessage__559859432>;
+      var size : Nat__490723111
+    };
+  stable chatState : {var nextMessageId : Nat};
+  stable contactState : {var nextContactId : Nat};
+  stable contactSubmissions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ContactSubmission__93684224]];
+      var elementIndex : Nat__490723111
+    };
+  stable feesState :
+    {var eliteFee : Nat; var freeFee : Nat; var premiumFee : Nat};
+  stable mutedUsers :
+    {var root : Node__92254746<Principal>; var size : Nat__490723111};
+  stable ownerState : {var ownerPrincipal : Principal__390546707};
+  stable projects :
+    {
+      var root : Node__46230540<ProjectId__661817938, Project__614212307>;
+      var size : Nat__490723111
+    };
+  stable projectsState : {var nextProjectId : Nat};
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__129828592>;
+      var size : Nat__490723111
+    }
+};
